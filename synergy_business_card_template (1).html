@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Synergy Medicare Partners — Business Card</title>
+<style>
+  /* ============================================================
+     EDITABLE FIELDS — update these for each agent
+     ============================================================ */
+
+  /* Agent Info — change these values for each card */
+  :root {
+    --agent-initials: "RB";
+    --agent-name: "Rashad Butler";
+    --agent-title: "Licensed Medicare Agent";
+    --agent-license: "License #11102619";
+    --agent-phone: "561-359-1542";
+    --agent-phone-label: "Call Back Number";
+    --agent-email: "rashad@synergymp.com";
+  }
+
+  /* ============================================================
+     SYNERGY BRAND COLORS
+     ============================================================ */
+  :root {
+    --synergy-purple: #7B2D8B;
+    --synergy-purple-dark: #5C1F69;
+    --synergy-purple-light: #9B4BAB;
+    --synergy-lavender: #C89FD0;
+    --synergy-bg: #F8F5F9;
+    --white: #ffffff;
+    --text-dark: #1A1A2E;
+    --text-mid: #4A4A6A;
+    --text-muted: #7A7A9A;
+  }
+
+  /* ============================================================
+     PAGE / PRINT SETUP
+     ============================================================ */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: #E8E0EC;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    gap: 32px;
+  }
+
+  .page-label {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #666;
+    text-align: center;
+    margin-bottom: -16px;
+  }
+
+  /* ============================================================
+     CARD SHELL
+     — Standard business card: 3.5" × 2" = 350px × 200px at 100dpi
+       For print quality we use 3.5 × 2 inches at 96dpi = 336 × 192px,
+       scaled up 2× for screen clarity: 672 × 384px
+     ============================================================ */
+  .card {
+    width: 672px;
+    height: 384px;
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    background: var(--white);
+    box-shadow: 0 8px 40px rgba(123,45,139,0.18), 0 2px 8px rgba(0,0,0,0.10);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ============================================================
+     TOP SECTION — branding bar
+     ============================================================ */
+  .card-top {
+    background: var(--synergy-bg);
+    padding: 28px 32px 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 3px solid var(--synergy-purple);
+  }
+
+  /* Synergy logo SVG sits here */
+  .logo-area {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .logo-wordmark {
+    font-family: Arial Black, Arial, sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--synergy-purple);
+    letter-spacing: 1px;
+    line-height: 1;
+  }
+
+  .logo-sub {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 3.5px;
+    color: var(--synergy-purple-dark);
+    text-transform: uppercase;
+  }
+
+  /* ============================================================
+     DIVIDER LINE (horizontal accent)
+     ============================================================ */
+  .divider-line {
+    position: absolute;
+    top: 120px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(to right, var(--synergy-purple), var(--synergy-lavender), transparent);
+  }
+
+  /* ============================================================
+     BOTTOM SECTION — agent info
+     ============================================================ */
+  .card-bottom {
+    flex: 1;
+    background: var(--white);
+    padding: 20px 32px 20px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 24px;
+    position: relative;
+  }
+
+  /* Agent initials avatar */
+  .avatar {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--synergy-purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+    top: -4px;
+  }
+
+  .avatar-text {
+    font-family: Arial Black, Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+
+  /* Agent name + contact block */
+  .agent-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .agent-name {
+    font-family: Arial Black, Arial, sans-serif;
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--text-dark);
+    line-height: 1.1;
+    margin-bottom: 2px;
+  }
+
+  .agent-title {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--text-mid);
+    margin-bottom: 4px;
+  }
+
+  .license-badge {
+    display: inline-block;
+    background: var(--synergy-purple-dark);
+    color: var(--white);
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    width: fit-content;
+  }
+
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 2px;
+  }
+
+  .contact-icon {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--synergy-purple);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-icon svg {
+    width: 13px;
+    height: 13px;
+    fill: var(--white);
+  }
+
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0px;
+  }
+
+  .contact-value {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.2;
+  }
+
+  .contact-label {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    color: var(--text-muted);
+    line-height: 1.2;
+  }
+
+  /* ============================================================
+     BOTTOM ACCENT BAR
+     ============================================================ */
+  .bottom-bar {
+    height: 12px;
+    background: var(--synergy-purple);
+    width: 100%;
+    flex-shrink: 0;
+  }
+
+  /* ============================================================
+     PRINT INSTRUCTIONS PANEL
+     ============================================================ */
+  .instructions {
+    background: white;
+    border-radius: 12px;
+    padding: 24px 28px;
+    max-width: 672px;
+    width: 100%;
+    font-family: Arial, sans-serif;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  }
+
+  .instructions h2 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--synergy-purple);
+    margin-bottom: 12px;
+    letter-spacing: 0.3px;
+  }
+
+  .instructions p {
+    font-size: 13px;
+    color: #444;
+    line-height: 1.6;
+    margin-bottom: 8px;
+  }
+
+  .instructions code {
+    background: #F3EDF6;
+    color: var(--synergy-purple-dark);
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-size: 12px;
+  }
+
+  .instructions ul {
+    font-size: 13px;
+    color: #444;
+    line-height: 1.7;
+    padding-left: 18px;
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .instructions { display: none; }
+    .page-label { display: none; }
+    .card {
+      box-shadow: none;
+      border: 1px solid #ddd;
+      page-break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+
+<p class="page-label">Synergy Medicare Partners — Agent Business Card Template</p>
+
+<!-- ============================================================
+     BUSINESS CARD
+     To customize for a new agent, edit the text values below.
+     ============================================================ -->
+<div class="card">
+
+  <!-- TOP: Logo area -->
+  <div class="card-top">
+    <!-- Synergy icon: simplified people-ring symbol -->
+    <svg width="58" height="58" viewBox="0 0 58 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Outer circle figures -->
+      <circle cx="29" cy="8" r="5" fill="#9B4BAB"/>
+      <circle cx="50" cy="19" r="5" fill="#9B4BAB"/>
+      <circle cx="50" cy="39" r="5" fill="#7B2D8B"/>
+      <circle cx="29" cy="50" r="5" fill="#7B2D8B"/>
+      <circle cx="8" cy="39" r="5" fill="#7B2D8B"/>
+      <circle cx="8" cy="19" r="5" fill="#9B4BAB"/>
+      <!-- Connector ring -->
+      <circle cx="29" cy="29" r="18" stroke="#7B2D8B" stroke-width="2.5" fill="none"/>
+      <!-- Center star/people shape -->
+      <path d="M29 20 L33 26 L29 24 L25 26 Z" fill="#C89FD0"/>
+      <path d="M29 38 L33 32 L29 34 L25 32 Z" fill="#C89FD0"/>
+      <path d="M20 29 L26 25 L24 29 L26 33 Z" fill="#C89FD0"/>
+      <path d="M38 29 L32 25 L34 29 L32 33 Z" fill="#C89FD0"/>
+    </svg>
+
+    <div class="logo-area">
+      <div class="logo-wordmark">SYNERGY</div>
+      <div class="logo-sub">Medicare Partners</div>
+    </div>
+  </div>
+
+  <!-- BOTTOM: Agent info -->
+  <div class="card-bottom">
+
+    <div class="avatar">
+      <!-- ✏️ EDIT: Change initials here -->
+      <span class="avatar-text">RB</span>
+    </div>
+
+    <div class="agent-info">
+      <!-- ✏️ EDIT: Agent name -->
+      <div class="agent-name">Rashad Butler</div>
+      <!-- ✏️ EDIT: Agent title -->
+      <div class="agent-title">Licensed Medicare Agent</div>
+      <!-- ✏️ EDIT: License number -->
+      <div class="license-badge">License #11102619</div>
+
+      <!-- Phone -->
+      <div class="contact-row">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
+          </svg>
+        </div>
+        <div class="contact-details">
+          <!-- ✏️ EDIT: Phone number -->
+          <span class="contact-value">561-359-1542</span>
+          <!-- ✏️ EDIT: Phone label -->
+          <span class="contact-label">Call Back Number</span>
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="contact-row" style="margin-top: 6px;">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+          </svg>
+        </div>
+        <div class="contact-details">
+          <!-- ✏️ EDIT: Email address -->
+          <span class="contact-value">rashad@synergymp.com</span>
+          <span class="contact-label">Email</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="bottom-bar"></div>
+</div>
+
+<!-- ============================================================
+     HOW TO EDIT THIS TEMPLATE
+     ============================================================ -->
+<div class="instructions">
+  <h2>How to create a new agent card</h2>
+  <p>Open this file in any text editor (Notepad, TextEdit, VS Code, etc.) and find the section labeled <code>&lt;!-- BUSINESS CARD --&gt;</code>. Lines marked with <code>✏️ EDIT:</code> are the ones to change:</p>
+  <ul>
+    <li><strong>Initials</strong> — the two letters inside <code>&lt;span class="avatar-text"&gt;</code></li>
+    <li><strong>Agent name</strong> — inside <code>&lt;div class="agent-name"&gt;</code></li>
+    <li><strong>Title</strong> — inside <code>&lt;div class="agent-title"&gt;</code></li>
+    <li><strong>License number</strong> — inside <code>&lt;div class="license-badge"&gt;</code></li>
+    <li><strong>Phone</strong> — inside <code>&lt;span class="contact-value"&gt;</code> (first one)</li>
+    <li><strong>Phone label</strong> — inside <code>&lt;span class="contact-label"&gt;</code> (first one)</li>
+    <li><strong>Email</strong> — inside <code>&lt;span class="contact-value"&gt;</code> (second one)</li>
+  </ul>
+  <p style="margin-top:10px;">Save the file, open it in Chrome or Edge, and use <strong>File → Print → Save as PDF</strong> for a print-ready card. The instructions panel hides automatically when printing.</p>
+</div>
+
+</body>
+</html>
